@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        
+    }
+    body{
+        /* background-color: red; */
+        height: 100%;
+    }   
+    .amazing{
+        height: 100vh;
+        background-color: #1a1a1a;
+        backdrop-filter: blur(5px);
+        align-items: center;
+        justify-content: space-between;
+        display: flex;
+        
+    }
+    .amazing-content{
+        width: 45%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        font-family: cinzel;
+        align-items: center;
+        text-align: center;
+        gap: 1em;
+        color: #E74C3C;
+    }
+    .amazing-content h3{
+        font-size: 3rem;
+    }
+    .amazing-content p{
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        font-size: 1.2rem;
+    }
+    .calendar-holder{
+        
+        padding: 1em 0;
+        backdrop-filter: blur(70%);
+        width: 55%;
+    }
+    .calendar-holder h4{
+        text-align: center;
+        color: #E74C3C;
+        font-size: 2.2em;
+    }
+    .calendar-row{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3em;
+        margin: 2em 0em;
+        /* height: 33%; */
+    }
+    .calendar-row img{
+        /* height: 13em; */
+        width: 32% ;
+        margin: -30px -60px;
+    }
+</style>
+<body>
+    <div class="amazing">
+        <div class="amazing-content">
+            <h3>Upcoming Shows</h3>
+            <p>click the calendar to see upcoming shows</p>
+        </div>
+        <div class="calendar-holder">
+            <!-- <h4>shows coming on </h4> -->
+        <div class="calendar-row">
+            <img src="imgs/2.png" alt="">
+            <img src="imgs/6.png" alt="">
+            <img src="imgs/9.png" alt="">
+        </div>
+        <div class="calendar-row">
+            <img src="imgs/13.png" alt="">
+            <img src="imgs/18.png" alt="">
+            <img src="imgs/23.png" alt="">
+            
+        </div>
+        <div class="calendar-row">
+            <img src="imgs/27.png" alt="">
+            <img src="imgs/25.png" alt="">
+            <img src="imgs/30.png" alt="">
+            
+        </div>
+    </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+ main{
+        background-image: linear-gradient(to bottom, #891616,#1a1616);
+        margin: 0;
+        height: 100%;
+    }
+    form{
+        display: block;
+        height: 34rem;
+        width: 34rem;
+        margin: 8em auto;
+    }
+    .emo-row{
+        display: flex;
+        font-size: 3rem;
+    }
+    .emo-row a{
+        text-decoration: none;
+        transition: transform 1s ease;
+    }
+    .emo-row span:hover{
+        transform: scale(1.2);
+    }
+    button a{
+        color: white;
+        text-decoration: none;
+    }
+    .main{
+        display: block;
+        margin: auto;
+    }

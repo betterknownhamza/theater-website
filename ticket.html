@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket booth | Theater.com</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ticket.css">
+    <style>
+        /* Existing CSS from original code */
+        
+    </style>
+</head>
+<div>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'background-dark': '#1e1e1e',
+                        'card-dark': '#2a2a2a',
+                        'text-light': '#f0f0f0',
+                        'theme-red': '#891616', 
+                        'control-bg': '#3a3a3a',
+                        'control-hover': '#4a4a4a',
+                        'input-dark': '#3a3a3a',
+                    },
+                },
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+            }
+        }
+    </script>
+<body >
+    <header>
+        <div class="logocontainer">  
+            <a href="/homepage.html"><div class="logo"><h1>  THEATER.COM</h1></div></a>
+        </div>
+        <div class="links">
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="shows.html">Shows</a></li>
+                <li><a href="auditorium.html">Auditorium</a></li>
+                <li><a href="speaker">Theater Speak</a></li>
+                <li><a href="artgallery.html">Art Gallery</a></li>
+            </ul>
+        </div>
+        <div class="search">
+            <a href=""><i class="fa-solid fa-magnifying-glass fa-l"></i></a>
+            <a href=""><i class="fa-solid fa-user fa-l" style="color: #ffffff;"></i></a>
+        </div>
+    </header>
+    <main >
+        <div class="w-full max-w-4xl mx-auto bg-card-dark rounded-xl shadow-2xl p-16 space-y-8">
+        <h1 class="text-3xl font-bold text-text-light mb-8">Event Ticket Selection</h1>
+
+        <div class="bg-card-dark rounded-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex flex-col">
+                    <span class="text-sm text-gray-400">Price per Ticket</span>
+                    <span id="price-display" class="text-2xl font-semibold text-theme-red">Rs. 1,050</span>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">Quantity</span>
+                    <div class="flex items-center border border-control-bg rounded-lg overflow-hidden">
+                        <button id="decrement-btn" 
+                                class="p-2 w-10 h-10 bg-control-bg hover:bg-control-hover transition duration-150 rounded-l-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center" 
+                                onclick="decrementQuantity()">
+                            <svg class="w-4 h-4 text-text-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                        </button>
+                        
+                        <input type="text" id="quantity-input" value="1" readonly 
+                               class="w-12 h-10 text-center bg-card-dark border-y-0 border-x border-control-bg text-text-light font-medium focus:outline-none"
+                               aria-live="polite">
+                        
+                        <button id="increment-btn" 
+                                class="p-2 w-10 h-10 bg-control-bg hover:bg-control-hover transition duration-150 rounded-r-lg" 
+                                onclick="incrementQuantity()">
+                            <svg class="w-4 h-4 text-text-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="attendee-section" class="space-y-4">
+            <div class="flex items-center text-lg font-semibold text-text-light">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                Attendee Names
+            </div>
+            <div id="attendee-inputs" class="space-y-3">
+                </div>
+        </div>
+
+        <div class="pt-6 border-t border-gray-700 space-y-4">
+            <div class="flex justify-between items-center text-xl font-bold">
+                <span>Total Cost</span>
+                <span id="total-cost" class="text-theme-red">Rs. 1,050</span>
+            </div>
+            
+            <button class="w-full py-3 bg-theme-red text-text-light font-bold text-lg rounded-lg hover:opacity-90 transition duration-150 shadow-lg"
+                    onclick="checkout()">
+                Proceed to Checkout
+            </button>
+        </div>
+
+    </div>
+
+    <script type="module">
+        // Firebase Setup (Standard boilerplate, required for Canvas environment)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Firebase variables (provided by Canvas environment)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // Internal state
+        let db, auth;
+        const TICKET_PRICE = 1050; // Price in currency units
+        let currentQuantity = 1;
+        
+        // --- Utility Functions ---
+
+        // Helper function for currency formatting (Rs. 1,050)
+        function formatCurrency(amount) {
+            return `Rs. ${amount.toLocaleString('en-IN')}`;
+        }
+        
+        // Function to update the DOM elements
+        function updateUI() {
+            // 1. Update Quantity Input
+            const quantityInput = document.getElementById('quantity-input');
+            quantityInput.value = currentQuantity;
+            
+            // 2. Update Total Cost
+            const total = currentQuantity * TICKET_PRICE;
+            document.getElementById('total-cost').textContent = formatCurrency(total);
+
+            // 3. Enable/Disable Decrement Button
+            document.getElementById('decrement-btn').disabled = currentQuantity <= 1;
+
+            // 4. Update Attendee Name Fields
+            const attendeeInputsContainer = document.getElementById('attendee-inputs');
+            
+            // Get current names/values
+            const existingInputs = attendeeInputsContainer.querySelectorAll('input[type="text"]');
+            const existingValues = Array.from(existingInputs).map(input => input.value);
+            
+            // Clear the container
+            attendeeInputsContainer.innerHTML = '';
+
+            // Get the theme class for input focus
+            const themeColorClass = 'focus:ring-theme-red'; 
+
+            // Generate new inputs based on quantity
+            for (let i = 0; i < currentQuantity; i++) {
+                const ticketNumber = i + 1;
+                const existingValue = existingValues[i] || ''; // Keep existing value if available
+                
+                const inputWrapper = document.createElement('div');
+                inputWrapper.className = 'flex items-center space-x-3';
+                
+                // Label
+                const label = document.createElement('span');
+                label.className = 'w-16 flex-shrink-0 text-sm text-gray-400';
+                label.textContent = `Ticket ${ticketNumber}`;
+
+                // Input field
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.placeholder = 'Enter full name';
+                input.value = existingValue;
+                input.id = `attendee-name-${ticketNumber}`;
+                input.className = `flex-grow p-2.5 rounded-lg bg-input-dark text-text-light placeholder-gray-500 focus:ring-2 ${themeColorClass} focus:border-transparent transition duration-150 border border-transparent`;
+                
+                inputWrapper.appendChild(label);
+                inputWrapper.appendChild(input);
+                attendeeInputsContainer.appendChild(inputWrapper);
+            }
+        }
+
+        // --- Event Handlers (Globally accessible via window scope) ---
+
+        window.incrementQuantity = function() {
+            currentQuantity++;
+            updateUI();
+        }
+
+        window.decrementQuantity = function() {
+            if (currentQuantity > 1) {
+                currentQuantity--;
+                updateUI();
+            }
+        }
+        
+        window.checkout = async function() {
+            // Gather the data for checkout
+            const attendeeNames = [];
+            const inputElements = document.querySelectorAll('#attendee-inputs input[type="text"]');
+            
+            let allNamesValid = true;
+            inputElements.forEach(input => {
+                const name = input.value.trim();
+                // Get the theme color classes for validation
+                const themeFocusClass = 'focus:ring-theme-red';
+                const errorClasses = ['border-red-500', 'ring-red-500'];
+                
+                if (!name) {
+                    allNamesValid = false;
+                    // Visually highlight invalid fields
+                    input.classList.add(...errorClasses);
+                    input.classList.remove('border-transparent', themeFocusClass);
+                } else {
+                    input.classList.remove(...errorClasses);
+                    input.classList.add('border-transparent', themeFocusClass);
+                    attendeeNames.push(name);
+                }
+            });
+
+            if (!allNamesValid) {
+                showMessage('Please enter full names for all attendees.', 'error');
+                return;
+            }
+
+            const checkoutData = {
+                timestamp: new Date().toISOString(),
+                quantity: currentQuantity,
+                pricePerTicket: TICKET_PRICE,
+                totalCost: currentQuantity * TICKET_PRICE,
+                attendees: attendeeNames
+            };
+            
+            // Log the gathered data (instead of a real payment process)
+            console.log("Checkout Data:", checkoutData);
+
+            // Note: This relies on 'db' and 'auth' being initialized below.
+            if (db && auth.currentUser) {
+                const userId = auth.currentUser.uid;
+                try {
+                    // Save to a private collection: /artifacts/{appId}/users/{userId}/carts
+                    await setDoc(doc(db, `artifacts/${appId}/users/${userId}/carts`, 'currentCart'), checkoutData);
+                    showMessage(`Order placed for ${currentQuantity} tickets totaling ${formatCurrency(checkoutData.totalCost)}! (Data logged and saved to Firestore)`, 'success');
+                } catch (error) {
+                    console.error("Error saving cart to Firestore:", error);
+                    showMessage('Checkout successful, but failed to save data to database.', 'error');
+                }
+            } else {
+                 showMessage(`Order placed for ${currentQuantity} tickets totaling ${formatCurrency(checkoutData.totalCost)}! (Data logged to console)`, 'success');
+            }
+        }
+        
+        // Simple Message Box Implementation (Replaces alert())
+        function showMessage(message, type) {
+            let messageBox = document.getElementById('message-box');
+            if (!messageBox) {
+                messageBox = document.createElement('div');
+                messageBox.id = 'message-box';
+                messageBox.className = 'fixed top-4 right-4 p-4 rounded-lg shadow-xl text-text-light transition-opacity duration-300 opacity-0 z-50';
+                document.body.appendChild(messageBox);
+            }
+            
+            messageBox.textContent = message;
+            messageBox.className = 'fixed top-4 right-4 p-4 rounded-lg shadow-xl text-background-dark transition-opacity duration-300 z-50';
+            
+            if (type === 'success') {
+                messageBox.style.backgroundColor = '#eeeeee'; 
+                messageBox.classList.add('text-text-light');
+            } else if (type === 'error') {
+                messageBox.classList.add('bg-red-500', 'text-text-light');
+            } else {
+                messageBox.classList.add('bg-gray-300');
+            }
+
+            // Show and then hide after a delay
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-0');
+                messageBox.classList.add('opacity-100');
+            }, 10);
+
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100');
+                messageBox.classList.add('opacity-0');
+            }, 5000);
+        }
+
+        // --- Initialization ---
+
+        async function initApp() {
+            // 1. Initialize Firebase Services
+            if (Object.keys(firebaseConfig).length > 0) {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // 2. Sign In or Use Custom Token
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                        console.log("Firebase signed in with custom token.");
+                    } else {
+                        await signInAnonymously(auth);
+                        console.log("Firebase signed in anonymously.");
+                    }
+                } catch (error) {
+                    console.error("Firebase Auth failed:", error);
+                }
+            } else {
+                console.warn("Firebase config not available. Running without database features.");
+            }
+
+            // 3. Initial UI Render
+            updateUI();
+        }
+
+        // Initialize the application when the window loads
+        window.onload = initApp;
+
+        // Make functions globally available
+        window.updateUI = updateUI; 
+        
+    </script>
+    </main>
+    <footer>
+        
+        <div class="upperfooter">
+            <div class="rights-column">
+                <p>all Rights are reserved to </p>
+                <h2>&copy; Theater.com</h2>
+            </div>
+            <hr class="colum-seperator">
+            <div class="column">
+                <a href="/homepage.html">Home</a>
+                <a href="/auditorium.html">Auditorium</a>
+                <a href="/manalspeaker.html">Theater Speak</a>
+                <a href="artgallery.html">Art Gallery</a>
+            </div>
+            <hr class="colum-seperator">
+            <div class="column">
+                <a href="credits.html">Credits</a>
+                <a href="contact.html">contact</a>
+                <a href="">Cookies</a>
+                <a href="">Donate now</a>
+            </div>
+            <hr class="colum-seperator">
+            <div class="column">
+                <a href="">feedback & queries</a>
+                <a href="/magzines.html">Magzines</a>
+                
+                <div class="sociallinks">
+                <div class="socialmedialinks">
+                    <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-x-twitter"></i>
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-youtube"></i>
+                </div>
+
+            </div>
+
+            </div>
+        </div>
+
+        <div class="lowerfooter">
+            <hr class="footer-seperator">
+            <div class="lower-column">
+                <div class="vectors">
+                    <img src="images/bop.png" alt="">
+                </div>
+                <div class="vectors">
+                    <img src="images/fm91-suntay-hee-jao-logo-png_seeklogo-520541.png" alt="">
+                </div>
+                <div class="vectors">
+                    <img src="images/UNICEF-logo.png" alt="">
+                </div>
+                <div class="vectors">
+                    <img src="images/british-council-1-logo-png-transparent.png" alt="">
+                </div>
+                <div class="vectors">
+                    <img src="images/images.png" alt="">
+                </div>
+                <div class="vectors">
+                    <img src="images/meezan bank.png" alt="">
+                </div>
+                <div class="vectors">
+                    </div>
+            </div>
+            <div class="lower-column"></div>
+        </div>
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>underline</title>
+    <style>
+        body{
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .hover a{
+            text-decoration: none;
+            color: #898989;
+            font-size: 220px;
+            padding: 0 10px;
+            margin: 0 30px;
+            position: relative;
+        }
+        .hover a:hover{
+            color: #fff;
+            transition: all .5s ease;
+        }
+        .hover a::before{
+            content:'';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 0%;
+            height: 3px;
+            background-color: red;
+            transition: all .5s ease;
+            z-index: -1;
+        }
+        .hover a:hover::before{
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="hover"><a href="">Hover Me</a></h1>
+</body>
+</html>

@@ -1,0 +1,644 @@
+* {
+    margin: 0;
+    padding: 0;
+    color: #EEEEEE;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+    background-image: linear-gradient(to bottom, #8E1616, #1D1616);
+    background-repeat: no-repeat;
+
+}
+
+a {
+    text-decoration: none;
+}
+
+/* a transition */
+li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2em;
+    padding: 0 2px;
+    position: relative;
+}
+
+li a:hover {
+    color: #fff;
+}
+
+li a::before {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translatex(-50%);
+    width: 0%;
+    height: 3px;
+
+    background-color: red;
+    transition: all .4s ease;
+}
+
+li a:hover::before {
+
+    width: 100%;
+}
+
+
+li {
+    list-style-type: none;
+
+}
+
+header {
+    /* background-color:rgba(0, 0, 0, 19%); */
+    /* opacity: 20%; */
+    position: fixed;
+    z-index: 2;
+
+    width: 100%;
+    backdrop-filter: blur(2px);
+    padding: 10px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.logo img {
+    height: 80px;
+    width: 80px;
+    display: block;
+}
+.logo span{
+    color: #EEEEEE;
+    margin: 0 -5px;
+}
+.logo h1 {
+    font-family: Playfair Display;
+
+}
+
+/* .logo span{
+    color: red;
+    font-family: playfair display;
+    margin: -8px;
+} */
+
+ul {
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+    /* width: 40vw; */
+    gap: 1em;
+
+}
+
+.search {
+    display: flex;
+    gap: .5em;
+}
+
+.logocontainer {
+    display: flex;
+
+    align-items: center;
+    /* background-color: red; */
+}
+
+/* header ends */
+
+/* main gradient */
+
+.container {
+    height: 99.8vh;
+    width: 100%;
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-image: url('https://media.gettyimages.com/id/1414039710/photo/empty-theater-red-seats-during-a-rehearsal-session.jpg?s=612x612&w=0&k=20&c=kmzMzR0DOggfb5-EJzLBJaFNaAOciyrWQJL41YWC5cM=');
+    position: relative;
+}
+
+.gradient {
+    position: absolute;
+    background-image: linear-gradient(to top, black);
+    opacity: 30%;
+    height: 100%;
+    width: 100%;
+}
+
+.container h1 {
+    position: absolute;
+    left: 15.5%;
+    right: 15.5%;
+    top: 45%;
+    color: white;
+    opacity: 100%;
+    text-align: center;
+    font-size: 5.5em;
+    font-family: Playfair Display;
+
+}
+
+.container span {
+    color: #fff;
+    font-family: Playfair Display;
+}
+
+/* calendar */
+.amazing {
+    /* height: 100vh; */
+    /* background-color: #1a1a1a; */
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    margin: 3em 0 0 0;
+}
+.upcoming-anchor img{
+    height: 100%;
+    width: 100%;
+}
+.upcoming-anchor{
+    display: block;
+    width: 32%;
+    margin: -30px -60px;
+}
+.amazing-content {
+    width: 46%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    font-family: cinzel;
+    align-items: center;
+    text-align: center;
+    gap: 1em;
+    color: #E74C3C;
+}
+
+.amazing-content h3 {
+    font-size: 4rem;
+    text-align: center;
+}
+
+.calendar-holder p {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.calendar-holder {
+
+    padding: 1em -1em;
+    backdrop-filter: blur(70%);
+    width: 55%;
+}
+
+
+
+.calendar-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3em;
+    margin: 2em 0em;
+    /* height: 33%; */
+}
+
+.calendar-row a {
+    /* height: 13em; */
+    width: 32%;
+    margin: -30px -60px;
+}
+
+/* main gradient ends */
+
+.after-hero {
+    margin: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tickets h2 {
+    font-size: 2.7em;
+    font-family: center;
+    text-align: start;
+
+}
+
+.tickets h3 {
+    font-size: 3em;
+    font-family: playfair display;
+    text-align: center;
+    word-spacing: 4px;
+}
+
+.tickets {
+    width: 50%;
+}
+
+.tickets-link {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    gap: 1.3em;
+    margin: 20px 0;
+    justify-content: center;
+}
+
+#buy-tickets {
+    border-radius: 30px;
+    background-color: #1D1616;
+    padding: 10px 24px;
+    font-size: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#contact {
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    background-color: #EEEEEE;
+    color: black;
+    padding: 10px 24px;
+}
+
+.img img {
+    height: 100%;
+    width: 100%;
+}
+
+.img {
+    height: 21em;
+    display: flex;
+    align-items: flex-start;
+}
+
+/* about us */
+.aboutus {
+    background-image: url(https://media.gettyimages.com/id/104448643/video/crowd-of-people-waiting-for-the-concert-beginning.jpg?s=640x640&k=20&c=hAJ9AxHv-K6foqoHwqU6tFzHA84ayrdGs-rriwedgFQ=);
+    height: 60vh;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+.aboutus-gradient {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    opacity: 60%;
+}
+
+.aboutus-content {
+    position: absolute;
+    top: 40%;
+    left: 34%;
+    right: 34%;
+    height: 100px;
+    
+    /* width: 30%; */
+}
+
+.aboutus-content h1 {
+    font-size: 50px;
+    text-align: center;
+    color: #eeeeee;
+}
+
+.aboutus-content p {
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/* location */
+.location {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5em 3em;
+}
+
+.left h2 {
+    font-size: 60px;
+    font-family: playfair display;
+}
+
+.right iframe {
+    height: 18em;
+    width: 50em;
+    opacity: 70%;
+    border: 4px solid black;
+    border-radius: 20px;
+}
+
+/* upcoming shows */
+.upcoming-shows-h1 {
+    text-align: justify;
+    margin-left: 3%;
+    margin-top: 2vh;
+    font-size: 2.8em;
+}
+
+.shows-card {
+    background: #1D1616;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 18em;
+    /* width:15em ; */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    transform: scale(1);
+    scroll-snap-align: start;
+    flex: 0 0 11em;
+    /* height: 30px; */
+    background-color: #1D1616;
+    padding: 0;
+    margin: 18px 0;
+    border-radius: .5em;
+    text-align: center;
+    align-content: center;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 2%;
+    margin: 3% 6%;
+
+}
+
+.shows-card:hover {
+    transform: scale(1.07);
+}
+
+.shows-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.show-info {
+    padding: 15px;
+    height: 30%;
+    text-align: center;
+}
+
+.show-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.show-date {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* upcoming shows carousel */
+.carousel {
+    width: 96%;
+    /* height: 18em; */
+    overflow-x: auto;
+    margin: 3em auto;
+    display: flex;
+    gap: 1em;
+    /* height: 27em; */
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel::scroll-button(right),
+.carousel::scroll-button(left) {
+    content: '>';
+    border: none;
+    background-color: transparent;
+    font-family: consolas;
+    font-size: 3em;
+    color: white;
+    height: 30px;
+    width: 30px;
+    border-radius: 60%;
+    padding-bottom: .1em;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel;
+    position-area: right center;
+    translate: -40%;
+}
+
+.carousel::scroll-button(left) {
+    content: '<';
+    position-area: left center;
+    translate: 40%;
+}
+
+.carousel::scroll-button(right):disabled,
+.carousel::scroll-button(left):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+
+/* trophies */
+.award-container{
+        background-color: #1a1a1a;
+        padding: 4.5em 0;
+        display: flex;
+        margin: 4em 0;
+        flex-direction: column;
+    }
+    .trophies-container{
+        display: flex;
+        background-color: #000000;
+        justify-content: space-around;
+        width: 93%;
+        margin: 0 0 0 3.5em;
+        padding: 3em 0;
+    }
+    .trophies-container img{
+        height: 13em;
+        opacity: 70%;
+    }
+    .trophie-content{
+        text-align: center;
+        padding: 1em .2em;
+        /* width: 25%; */
+        margin-top: 2em;
+        color: aliceblue;
+        opacity: 75%;
+    }
+    .trophie-content p{
+        margin-top:.6em ;
+        font-size: 1em;
+    }
+    .trophie-content h3{
+        font-size: 1.7em;
+    }
+    .award-description{
+        display: flex;
+        justify-content: space-between;
+        
+        padding: 0 .6em;
+        margin: 0 2em;
+    }
+    .special{
+        padding: 0 3.4em;
+    }
+    .tc-seperator{
+        /* background-color: green; */
+        /* height: 80%; */
+        opacity: 20%;
+        margin:  1.3em .4em 0 .4em ;
+    }
+
+/* footer starts */
+.column a {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-decoration: none;
+        font-size: 1em;
+    }
+
+    footer {
+        width: 100%;
+        background-color: #1a1a1a;
+        padding: 2em 0;
+        margin-top: 8rem ;
+    }
+
+    .lower-column {
+        display: flex;
+        justify-content:center ;
+        gap: 1em;
+        
+    }
+
+    .column {
+        display: flex;
+        gap: .8em;
+        flex-direction: column;
+        padding: 1em 0em;
+    }
+
+    .rights-column {
+        /* width: 2%; */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .rights-column h2{
+        color: #eeeeee;
+    }
+    .rights-column p {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #eeeeee;
+        font-size: .8em;
+    }
+
+    /* a transition */
+    /* .column a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 1em;
+        padding: 0 2px;
+        position: relative;
+        text-align: justify;
+        z-index: 2;
+        padding: 2px 0;
+    }
+
+    .column a:hover {
+        color: #fff;
+    }
+
+    .column a::before {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        transform: translatex(-50%);
+        width: 100%;
+        height: 0%;
+        background-color: red;
+        transition: all .6s ease;
+        
+    }
+
+    .column a:hover::before {
+        transform-origin: center;
+        height: 100%;
+        height: 100%;
+        z-index: -1;
+    } */
+
+    .rights-column h2 {
+        font-family: playfair display;
+        font-size: 2.4em;
+    }
+
+    .footer-seperator {
+        opacity: 30%;
+        margin: 0em 2.5em .5em 2.5em;
+    }
+
+    .upperfooter {
+        display: flex;
+        /* align-items: center; */
+        justify-content: space-around;
+        margin: 0 3em;
+    }
+
+    .vectors img {
+        height: 5.8em;
+        opacity: 70%;
+        /* width: 7.rem; */
+    }
+    .column-seperator{
+        opacity: 30%;
+    }
+    .sociallinks{
+        color: #eeeeee;
+        display: flex;
+        justify-content: center;
+        margin: 1em 0;
+        width: 100%;
+        
+        flex-direction: column;
+    }
+    .sociallinks p{
+
+        color: #eeeeee;
+        font-size: 10px;
+        font-family: cinzel;
+    }
+    .socialmedialinks {
+        width: 70%;
+        gap: 1em;
+        display: flex;
+        justify-content: center;
+    }
+
+.cardcontainer {
+    display: flex;
+    justify-content: center;
+    padding: 0 10vw;
+    background-color: #1a1a1a;
+    margin: 10vh 0;
+}

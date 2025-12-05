@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>check out the gradient</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    .container{
+        height: 100vh;
+        width: 100vw;
+        
+        background-repeat: no-repeat;
+        background-size: cover ;
+        background-position: center;
+        background-image:url(https://w.wallhaven.cc/full/vp/wallhaven-vpq3xp.jpg) ;
+        position: relative;
+    }
+    .gradient{
+        position: absolute;
+        background-image: linear-gradient(to right,black,#0a0a0a,transparent);
+        opacity: 30%;
+        height: 100%;
+        width: 100%;
+    }
+    .container h1{
+        position: absolute;
+        left: 12%;
+        top: 20%;
+        color: black;
+        opacity: 15%;
+        font-size: 400px;
+    }
+   
+    
+</style>
+<body>
+    <div class="container">
+    <div class="gradient"></div>    
+        <h1>華麗的</h1>
+    </div>
+</body>
+</html>
